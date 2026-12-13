@@ -1,9 +1,13 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
+    public event Action OnSlotOccupied;
+    public event Action OnSlotUnoccupied;
+
     public static ItemSlot currentSelectedSlot;
 
     [SerializeField] private Color hoverColor;
@@ -29,5 +33,17 @@ public class ItemSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
         image.color = originalColor;
         currentSelectedSlot = null;
+    }
+
+    public void Occupy()
+    {
+        isOccupied = true;
+        OnSlotOccupied?.Invoke();
+    }
+
+    public void Unoccupy()
+    {
+        isOccupied = false;
+        OnSlotUnoccupied?.Invoke();
     }
 }

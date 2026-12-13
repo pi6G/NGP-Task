@@ -3,11 +3,11 @@ using UnityEngine.InputSystem;
 
 public class Pointer : MonoBehaviour
 {
-    public static RectTransform pointerTransform;
+    public static RectTransform rectTransform;
 
     private void Start()
     {
-        pointerTransform = GetComponent<RectTransform>();
+        rectTransform = GetComponent<RectTransform>();
     }
 
     private void Update()
@@ -16,6 +16,6 @@ public class Pointer : MonoBehaviour
         Vector3 worldPos = Camera.main.ScreenToWorldPoint(mousePos);
 
         worldPos.z = transform.position.z;
-        pointerTransform.position = worldPos;
+        rectTransform.position = worldPos;
     }
 }

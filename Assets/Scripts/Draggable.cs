@@ -39,16 +39,16 @@ public class Item : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     private void GrabItemFromSlot()
     {
         originalSlot = transform.parent.GetComponent<ItemSlot>();
-        originalSlot.isOccupied = false;
+        ItemSlot.currentSelectedSlot.Unoccupy();
 
-        transform.SetParent((Pointer.pointerTransform));
+        transform.SetParent((Pointer.rectTransform));
         image.raycastTarget = false;
     }
 
     private void InsertInSlot(ItemSlot slot)
     {
-        slot.isOccupied = true;
         transform.SetParent(slot.transform);
+        slot.Occupy();
         transform.localPosition = Vector3.zero;
     }
 }
